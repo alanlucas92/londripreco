@@ -34,6 +34,7 @@
   --s:1; /* escala calculada pelo JS */
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{background:#0d0d0d}
 body{font-family:"Poppins",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
@@ -260,6 +261,102 @@ img{display:block;max-width:100%}
 @media (prefers-reduced-motion:reduce){
   .float,#capa .stamp,.track-m{animation:none}
   .reveal{transition:none}
+}
+
+/* ---------- CELULAR EM PÉ (vertical) ---------- */
+/* No PC e no PDF o layout continua horizontal; abaixo de 760px as páginas viram cartões verticais */
+@media screen and (max-width:760px){
+  :root{--s:1 !important}
+  .deck{padding:12px 12px 96px;gap:14px}
+  .slide{zoom:1 !important;width:100%;height:auto;border-radius:18px}
+  .pad{position:relative;inset:auto;padding:26px 20px 50px}
+  .h1{font-size:40px}.h2{font-size:34px}
+  .lead{font-size:16px}
+  .kicker{font-size:12px;padding:7px 13px;letter-spacing:1.5px}
+  .page-num,.brand-tag{bottom:16px;font-size:11px}
+  .tag{font-size:20px;padding:7px 14px 7px 26px}
+  .tag::before{left:10px;width:6px;height:6px}
+
+  /* capa */
+  #capa .pad{padding-bottom:10px}
+  #capa .logo{width:92px;height:92px}
+  #capa .title{font-size:76px;margin:18px 0 10px}
+  #capa .sub{font-size:17px}
+  #capa .cover{position:relative;right:auto;top:auto;width:auto;height:auto;aspect-ratio:3/4;margin:14px 20px 0;transform:rotate(1.5deg)}
+  #capa .stamp{right:18px;top:22px;bottom:auto;width:104px;height:104px;font-size:15px;border-width:3px}
+  #capa .tag{display:none}
+  #capa .handle{position:static;margin:22px 20px 28px;font-size:16px}
+
+  /* quem somos */
+  #quem .grid{display:block;height:auto}
+  #quem .duo{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 22px}
+  #quem .p1,#quem .p2{position:relative;left:auto;right:auto;top:auto;width:100%;height:auto;aspect-ratio:3/4}
+  #quem .name{font-size:18px;padding:4px 10px;top:auto;bottom:-12px}
+  #quem .n1{left:6px}#quem .n2{right:6px}
+  .pill{font-size:13px;padding:6px 12px}
+
+  /* como funciona */
+  .steps{grid-template-columns:1fr;gap:14px;margin-top:24px}
+  .step{padding:22px 22px 24px}
+  .step .num{font-size:52px}
+  .step h3{font-size:21px}.step p{font-size:15px}
+
+  /* números */
+  .stats{grid-template-columns:1fr 1fr;gap:12px}
+  .stat{padding:16px 14px}
+  .stat .v{font-size:36px}
+  .stat .l{font-size:12.5px}
+  .stat .g{position:static;display:inline-block;margin-bottom:8px;font-size:11px}
+
+  /* público */
+  .cols{grid-template-columns:1fr;gap:16px}
+
+  /* prints e conteúdos */
+  .shots{display:grid !important;grid-template-columns:1fr 1fr;gap:14px;height:auto !important}
+  .shots .shot{height:auto !important}
+  .shots .shot img{height:auto;object-fit:contain}
+  .top{display:grid;grid-template-columns:1fr 1fr;gap:30px 12px}
+  .top .shot{height:auto}
+  .top .shot img{width:100%;height:auto}
+  .top .badge{font-size:15px;padding:3px 10px}
+  .top .meta{font-size:12.5px}.top .meta b{font-size:14px}
+
+  /* canal */
+  #canal .display{font-size:54px !important}
+  .wa-btn{font-size:16px;padding:14px 22px}
+  .phone{position:relative;right:auto;top:auto;width:250px;height:auto;aspect-ratio:591/1280;margin:0 auto 52px;border-width:8px;border-radius:32px}
+
+  /* parceiros */
+  #parceiros .pad > div,#depoimentos .pad > div{display:block !important;height:auto !important}
+  .gift-txt b{font-size:26px}
+  .gift-photos{margin-top:20px}
+  .gift-photos .photo{height:auto;flex:1}
+  .marquee.bottom{position:relative;bottom:auto;margin:26px -20px 0}
+  .track-m{gap:36px}
+  .track-m img{height:48px}
+
+  /* depoimentos */
+  .cases{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+
+  /* pacotes */
+  .packs{grid-template-columns:1fr;gap:22px}
+  .pack.hot,.pack.hot:hover{transform:none}
+  .pack h3{font-size:26px}
+
+  /* contato */
+  #contato .grid{display:block;height:auto}
+  #contato h2{font-size:34px !important}
+  #contato .photo{height:auto !important;aspect-ratio:3/4;margin-top:24px}
+  #contato .tag{right:16px;top:20px}
+  .ct{padding:12px 14px;gap:12px}
+  .ct .ic{width:42px;height:42px}
+  .ct b{font-size:15px}.ct span{font-size:12px}
+  .ct .go{display:none}
+
+  /* botões flutuantes menores e sem cobrir o conteúdo */
+  .dotsnav,#pdfBtn{display:none}
+  .fab{bottom:14px;padding:11px 14px;font-size:13px}
+  #musicBtn{left:12px}#waFab{right:12px}
 }
 
 /* ---------- IMPRESSÃO / PDF ---------- */
@@ -608,7 +705,9 @@ img{display:block;max-width:100%}
   const root=document.documentElement;
 
   // 1) Escala: cada slide tem 1280x720 e é ajustado à largura da tela
+  const mobile=matchMedia('(max-width:760px)');
   function fit(){
+    if(mobile.matches){root.style.setProperty('--s',1);return;}
     const w=Math.min(window.innerWidth-24,1600);
     root.style.setProperty('--s',Math.max(.2,w/1280).toFixed(4));
   }
@@ -640,7 +739,7 @@ img{display:block;max-width:100%}
     s.querySelectorAll('.count').forEach(countUp);
     if(s.contains(donut)) donut.style.strokeDashoffset=C*(1-donut.dataset.pct/100);
     io.unobserve(s);
-  }),{threshold:.25});
+  }),{threshold:mobile.matches?.06:.25});
   slides.forEach(s=>io.observe(s));
   addEventListener('beforeprint',()=>{slides.forEach(s=>s.classList.add('in')); if(donut) donut.style.strokeDashoffset=C*(1-donut.dataset.pct/100);});
 
