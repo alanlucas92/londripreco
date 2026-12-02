@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mídia Kit LondriPreço 2026</title>
+<meta name="description" content="Mídia Kit LondriPreço: a maior comunidade de economia de Londrina.">
+<link rel="icon" href="assets/logo.png">
+<!--
+  ===================================================================
+  MÍDIA KIT LONDRIPREÇO — COMO EDITAR
+  -------------------------------------------------------------------
+  • Procure por  ✏️  neste arquivo: são os pontos mais comuns de edição
+    (números, preços, contatos, textos).
+  • Fotos ficam na pasta  assets/  . Para trocar uma foto, salve a nova
+    com o MESMO nome do arquivo antigo, ou troque o caminho no src="...".
+  • Números com contador animado: troque o texto E o data-to="..." juntos.
+  • Para gerar o PDF depois de editar: abra este arquivo no Google Chrome,
+    clique no botão "Baixar PDF" (canto inferior) ou aperte Ctrl+P →
+    Destino: "Salvar como PDF" → Margens: "Nenhuma" → marque "Gráficos
+    de plano de fundo" → Salvar. Os links de WhatsApp continuam clicáveis.
+  ===================================================================
+-->
+<style>
+@font-face{font-family:"Anton";src:url(assets/fonts/anton.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-600.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-800.ttf) format("truetype");font-weight:800;font-display:swap}
+
+:root{
+  --yellow:#FFD400; --yellow-2:#FFE866; --red:#E3141B; --red-2:#B80D12;
+  --black:#111111; --ink:#1b1b1b; --white:#ffffff; --cream:#FFF8D6;
+  --green:#25D366; --pink:#D63AD6; --muted:#5b5b5b;
+  --s:1; /* escala calculada pelo JS */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0d0d0d}
+body{font-family:"Poppins",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.display{font-family:"Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px;line-height:.95}
+
+/* ---------- SLIDES 16:9 (1280 x 720) ---------- */
+.deck{display:flex;flex-direction:column;align-items:center;gap:calc(18px*var(--s));padding:calc(18px*var(--s)) 0}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;zoom:var(--s);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.45);flex:none}
+.pad{position:absolute;inset:0;padding:56px 64px}
+
+.bg-yellow{background:var(--yellow)}
+.bg-red{background:var(--red);color:#fff}
+.bg-black{background:var(--black);color:#fff}
+.bg-cream{background:var(--cream)}
+.bg-white{background:#fff}
+
+/* textura de etiquetas de preço */
+.dots::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.08) 2px,transparent 2.5px);background-size:26px 26px;pointer-events:none}
+.bg-red.dots::before,.bg-black.dots::before{background-image:radial-gradient(rgba(255,255,255,.08) 2px,transparent 2.5px)}
+
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:2px;text-transform:uppercase;background:var(--black);color:var(--yellow);padding:8px 16px;border-radius:999px}
+.bg-black .kicker,.bg-red .kicker{background:var(--yellow);color:var(--black)}
+.h1{font-size:64px}
+.h2{font-size:54px}
+.lead{font-size:19px;line-height:1.55;max-width:560px}
+.hl{background:var(--black);color:var(--yellow);padding:0 10px;border-radius:6px;display:inline-block}
+.hl-red{color:var(--red)}
+.hl-y{color:var(--yellow)}
+.page-num{position:absolute;bottom:22px;right:30px;font-weight:800;font-size:13px;letter-spacing:2px;opacity:.55}
+.brand-tag{position:absolute;bottom:22px;left:30px;font-weight:800;font-size:13px;letter-spacing:2px;opacity:.55}
+
+/* etiqueta de preço */
+.tag{position:absolute;background:var(--red);color:#fff;font-family:"Anton";font-size:30px;padding:10px 22px 10px 34px;border-radius:8px 14px 14px 8px;box-shadow:0 10px 24px rgba(0,0,0,.25);clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%)}
+.tag::before{content:"";position:absolute;left:14px;top:50%;width:8px;height:8px;border-radius:50%;background:#fff;transform:translateY(-50%)}
+.tag.y{background:var(--yellow);color:var(--black)}
+.tag.y::before{background:var(--black)}
+.tag.k{background:var(--black);color:var(--yellow)}
+.tag.k::before{background:var(--yellow)}
+.float{animation:float 5s ease-in-out infinite}
+.float.d2{animation-delay:-1.6s}.float.d3{animation-delay:-3.2s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(calc(var(--r,0deg) + 3deg))}}
+
+.photo{border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.3);border:6px solid #fff}
+.photo img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- ANIMAÇÕES DE ENTRADA ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.left{transform:translateX(-50px)}
+.reveal.right{transform:translateX(50px)}
+.reveal.zoom{transform:scale(.85)}
+.in .reveal{opacity:1;transform:none}
+.in .reveal.d1{transition-delay:.12s}.in .reveal.d2{transition-delay:.24s}.in .reveal.d3{transition-delay:.36s}.in .reveal.d4{transition-delay:.48s}.in .reveal.d5{transition-delay:.6s}.in .reveal.d6{transition-delay:.72s}
+
+/* ---------- 1. CAPA ---------- */
+#capa .logo{width:150px;height:150px;border-radius:50%;box-shadow:0 12px 30px rgba(0,0,0,.3);animation:spin-in 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes spin-in{from{transform:rotate(-200deg) scale(.3);opacity:0}to{transform:none;opacity:1}}
+#capa .title{font-size:118px;margin:22px 0 10px;color:var(--black)}
+#capa .title span{color:var(--red);display:block}
+#capa .sub{font-size:22px;font-weight:600;max-width:520px;line-height:1.4}
+#capa .cover{position:absolute;right:70px;top:60px;width:420px;height:600px;transform:rotate(3deg)}
+#capa .stamp{position:absolute;right:430px;bottom:70px;width:150px;height:150px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font-family:"Anton";font-size:22px;line-height:1.05;transform:rotate(-12deg);border:5px dashed #fff;box-shadow:0 10px 24px rgba(0,0,0,.3);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(-12deg) scale(1.07)}}
+#capa .handle{position:absolute;left:64px;bottom:52px;font-weight:800;font-size:20px;display:flex;gap:18px;align-items:center}
+#capa .handle b{background:var(--black);color:var(--yellow);padding:6px 14px;border-radius:999px}
+
+/* ---------- 2. QUEM SOMOS ---------- */
+#quem .grid{display:grid;grid-template-columns:1fr 600px;gap:50px;height:100%;align-items:center}
+#quem .duo{position:relative;height:100%}
+#quem .p1{position:absolute;left:0;top:10px;width:280px;height:420px;transform:rotate(-4deg)}
+#quem .p2{position:absolute;right:10px;top:150px;width:280px;height:420px;transform:rotate(4deg)}
+#quem .name{position:absolute;font-family:"Anton";font-size:28px;background:var(--black);color:var(--yellow);padding:6px 16px;border-radius:8px;text-transform:uppercase;z-index:2}
+#quem .n1{left:20px;top:410px;transform:rotate(-4deg)}
+#quem .n2{right:30px;top:120px;transform:rotate(4deg)}
+.pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pill{background:#fff;border:2px solid var(--black);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+
+/* ---------- 3. COMO FUNCIONA ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:60px}
+.step{background:#fff;color:var(--ink);border-radius:20px;padding:34px 30px 40px;position:relative;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.step .num{font-family:"Anton";font-size:80px;color:var(--yellow);-webkit-text-stroke:2px var(--black);line-height:1}
+.step h3{font-size:26px;margin:10px 0 8px;font-weight:800}
+.step p{font-size:17px;line-height:1.5;color:var(--muted)}
+
+/* ---------- 4. NÚMEROS ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.stat{background:var(--black);color:#fff;border-radius:20px;padding:22px 24px;position:relative;overflow:hidden}
+.stat .v{font-family:"Anton";font-size:58px;color:var(--yellow);line-height:1}
+.stat .l{font-size:15px;margin-top:8px;font-weight:600;opacity:.92}
+.stat .g{position:absolute;top:18px;right:18px;background:var(--green);color:#063;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+.stat.red{background:var(--red)}
+.stat.red .v{color:#fff}
+.src{font-size:12.5px;opacity:.7;margin-top:14px}
+
+/* ---------- 5. PÚBLICO ---------- */
+.cols{display:grid;grid-template-columns:330px 1fr 1fr;gap:26px;margin-top:26px}
+.card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 10px 26px rgba(0,0,0,.12)}
+.card h4{font-size:15px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;margin-bottom:14px}
+.donut{width:200px;height:200px;margin:4px auto 10px;position:relative}
+.donut svg{transform:rotate(-90deg)}
+.donut .c{transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.donut .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.donut .mid b{font-family:"Anton";font-size:46px;color:var(--red);display:block;line-height:1}
+.legend{display:flex;justify-content:center;gap:18px;font-size:14px;font-weight:600}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bar{margin:11px 0}
+.bar .t{display:flex;justify-content:space-between;font-size:14.5px;font-weight:600;margin-bottom:5px}
+.bar .track{height:14px;background:#f0ead0;border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;background:linear-gradient(90deg,var(--red),#ff5a3c);border-radius:999px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar.y .fill{background:linear-gradient(90deg,#f5b800,var(--yellow))}
+.in .bar .fill{width:var(--w)}
+.callout{margin-top:16px;background:var(--black);color:var(--yellow);border-radius:14px;padding:12px 16px;font-weight:800;font-size:15px}
+
+/* ---------- 6/7. PRINTS ---------- */
+.shots{display:flex;gap:16px;margin-top:24px;align-items:flex-start}
+.shot{flex:1;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 12px 30px rgba(0,0,0,.35);cursor:zoom-in;transition:transform .3s;border:4px solid #fff}
+.shot:hover{transform:translateY(-8px) rotate(-1deg)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot.contain img{object-fit:contain;background:#000}
+.shot-cap{font-size:13px;font-weight:600;margin-top:8px;text-align:center}
+
+.top{display:flex;justify-content:center;gap:26px;margin-top:30px}
+.top .item{position:relative}
+.top .shot{height:410px}
+.top .shot img{width:auto;height:100%;object-fit:contain}
+.top .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--yellow);color:var(--black);font-family:"Anton";font-size:22px;padding:4px 14px;border-radius:8px;white-space:nowrap;z-index:2;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.top .meta{margin-top:12px;text-align:center;font-size:14px;line-height:1.4}
+.top .meta b{color:var(--yellow);font-size:17px}
+
+/* ---------- 8. WHATSAPP ---------- */
+.wa-btn{display:inline-flex;align-items:center;gap:12px;background:var(--green);color:#fff;font-weight:800;font-size:19px;padding:16px 26px;border-radius:999px;box-shadow:0 10px 24px rgba(37,211,102,.45);transition:transform .2s}
+.wa-btn:hover{transform:scale(1.05)}
+.wa-btn svg{width:26px;height:26px;fill:#fff}
+.phone{position:absolute;right:100px;top:40px;width:310px;height:640px;background:#0b141a;border-radius:40px;border:10px solid #222;cursor:zoom-in;box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden}
+.phone .hdr{background:#1f2c34;color:#fff;padding:20px 16px 14px;display:flex;gap:10px;align-items:center;font-size:13px}
+.phone .hdr img{width:40px;height:40px;border-radius:50%}
+.phone .hdr b{display:block;font-size:14px}
+.phone img{width:100%;height:100%;object-fit:contain;background:#f5efe6}
+.msgs{padding:14px 12px;display:flex;flex-direction:column;gap:10px}
+.msg{background:#1f2c34;color:#e9edef;border-radius:4px 14px 14px 14px;padding:10px 12px;font-size:13px;line-height:1.4;max-width:92%;opacity:0;transform:translateY(16px) scale(.95);transition:all .5s}
+.msg b{color:var(--yellow)}
+.msg small{display:block;text-align:right;opacity:.5;font-size:10.5px;margin-top:4px}
+.in .msg{opacity:1;transform:none}
+.in .msg:nth-child(2){transition-delay:.5s}.in .msg:nth-child(3){transition-delay:1s}.in .msg:nth-child(4){transition-delay:1.5s}
+
+/* ---------- 9. PARCEIROS ---------- */
+.marquee{overflow:hidden;margin:30px -64px 0;padding:18px 0;background:#fff;border-top:4px solid var(--black);border-bottom:4px solid var(--black)}
+.track-m{display:flex;gap:60px;width:max-content;animation:marq 28s linear infinite;align-items:center}
+.track-m img{height:74px;width:auto;object-fit:contain}
+@keyframes marq{to{transform:translateX(-50%)}}
+.gift-txt{background:var(--black);color:#fff;border-radius:20px;padding:28px;max-width:560px}
+.gift-txt b{font-family:"Anton";font-size:36px;color:var(--yellow);text-transform:uppercase;line-height:1.05;display:block}
+.gift-txt p{margin-top:14px;font-size:16px;line-height:1.55;opacity:.92}
+.gift-photos{display:flex;gap:18px}
+.gift-photos .photo{height:430px;aspect-ratio:9/16}
+.marquee.bottom{position:absolute;left:0;right:0;bottom:56px;margin:0}
+.gifts{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:22px;margin-top:30px;align-items:stretch}
+.gifts .photo{height:250px}
+.gifts .txt{background:var(--black);color:#fff;border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:center}
+.gifts .txt b{font-family:"Anton";font-size:34px;color:var(--yellow);text-transform:uppercase;line-height:1}
+
+/* ---------- 10. DEPOIMENTOS ---------- */
+.cases{display:flex;gap:14px;justify-content:flex-end}
+.cases .shot{flex:1;cursor:zoom-in}
+.cases .shot img{width:100%;height:auto;object-fit:contain}
+.quotes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.q{background:#fff;color:var(--ink);border-radius:18px;padding:20px;position:relative;box-shadow:0 10px 26px rgba(0,0,0,.15);font-size:15px;line-height:1.5}
+.q::before{content:"“";font-family:"Anton";font-size:80px;color:var(--red);position:absolute;top:-22px;left:14px;line-height:1}
+.q p{margin-top:18px;font-weight:600}
+.q span{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
+.q.brand{background:var(--black);color:#fff}
+.q.brand span{color:var(--yellow)}
+
+/* ---------- 11/12. PACOTES ---------- */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.pack{background:#fff;color:var(--ink);border-radius:22px;padding:26px 26px 22px;position:relative;box-shadow:0 12px 30px rgba(0,0,0,.18);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.pack:hover{transform:translateY(-10px);box-shadow:0 22px 40px rgba(0,0,0,.28)}
+.pack .ico{font-size:34px}
+.pack h3{font-family:"Anton";font-size:30px;text-transform:uppercase;margin:8px 0 6px;line-height:1}
+.pack ul{list-style:none;margin:10px 0 16px;flex:1}
+.pack li{font-size:14.5px;line-height:1.45;padding-left:24px;position:relative;margin:6px 0}
+.pack li::before{content:"✔";position:absolute;left:0;color:var(--red);font-weight:800}
+.pack .price{font-family:"Anton";font-size:46px;color:var(--red);line-height:1}
+.pack .price small{font-family:"Poppins";font-size:14px;color:var(--muted);font-weight:600;display:block;margin-bottom:4px}
+.pack.hot{background:var(--black);color:#fff;transform:scale(1.04)}
+.pack.hot:hover{transform:scale(1.04) translateY(-10px)}
+.pack.hot .price{color:var(--yellow)}
+.pack.hot li::before{color:var(--yellow)}
+.pack.hot .price small{color:#bbb}
+.ribbon{position:absolute;top:-14px;right:20px;background:var(--red);color:#fff;font-weight:800;font-size:13px;letter-spacing:1px;padding:6px 14px;border-radius:999px;text-transform:uppercase}
+.note{margin-top:22px;font-size:14px;font-weight:600}
+
+/* ---------- 13. CONTATO ---------- */
+#contato .grid{display:grid;grid-template-columns:1fr 430px;gap:40px;height:100%;align-items:center}
+.contacts{display:flex;flex-direction:column;gap:12px;margin-top:22px;max-width:600px}
+.ct{display:flex;align-items:center;gap:16px;background:#fff;color:var(--ink);border-radius:18px;padding:14px 20px;box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .2s}
+.ct:hover{transform:translateX(10px)}
+.ct .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;flex:none}
+.ct .ic svg{width:28px;height:28px;fill:#fff}
+.ct b{display:block;font-size:18px}
+.ct span{font-size:14px;color:var(--muted)}
+.ct .go{margin-left:auto;font-weight:800;color:var(--red);font-size:14px}
+
+/* ---------- UI FLUTUANTE (só na tela) ---------- */
+.ui{position:fixed;z-index:50}
+#progress{top:0;left:0;height:5px;background:linear-gradient(90deg,var(--yellow),var(--red));width:0}
+.fab{bottom:20px;display:flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:"Poppins";font-weight:800;font-size:14px;border-radius:999px;padding:12px 18px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+#musicBtn{left:20px;background:var(--yellow);color:var(--black)}
+#musicBtn .eq{display:inline-flex;gap:2px;align-items:flex-end;height:16px}
+#musicBtn .eq i{width:3px;background:var(--black);height:4px;border-radius:2px}
+#musicBtn.playing .eq i{animation:eq .8s ease-in-out infinite}
+#musicBtn.playing .eq i:nth-child(2){animation-delay:-.3s}#musicBtn.playing .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+#pdfBtn{left:50%;transform:translateX(-50%);background:#fff;color:var(--black)}
+#waFab{right:20px;background:var(--green);color:#fff;text-decoration:none}
+#waFab svg{width:20px;height:20px;fill:#fff}
+.dotsnav{right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px}
+.dotsnav a{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35);transition:all .3s}
+.dotsnav a.on{background:var(--yellow);transform:scale(1.4)}
+#lightbox{inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:100;cursor:zoom-out;padding:20px}
+#lightbox.open{display:grid}
+#lightbox img{max-height:92vh;max-width:92vw;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+
+@media (prefers-reduced-motion:reduce){
+  .float,#capa .stamp,.track-m{animation:none}
+  .reveal{transition:none}
+}
+
+/* ---------- IMPRESSÃO / PDF ---------- */
+@page{size:1280px 720px;margin:0}
+@media print{
+  html,body{background:#fff}
+  :root{--s:1 !important}
+  .deck{padding:0;gap:0;display:block}
+  .slide{zoom:1;border-radius:0;box-shadow:none;page-break-after:always;break-after:page;margin:0}
+  .slide:last-child{page-break-after:auto;break-after:auto}
+  .ui{display:none !important}
+  .reveal,.msg{opacity:1 !important;transform:none !important;transition:none !important}
+  .bar .fill{width:var(--w) !important;transition:none !important}
+      .float,#capa .logo,#capa .stamp,.track-m{animation:none !important}
+  .donut .c{transition:none !important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div id="progress" class="ui"></div>
+<nav class="ui dotsnav" id="dotsnav" aria-label="Navegação"></nav>
+
+<main class="deck">
+
+<!-- =============================== 1. CAPA =============================== -->
+<section class="slide bg-yellow dots" id="capa">
+  <div class="pad">
+    <img class="logo" src="assets/logo.png" alt="Logo LondriPreço">
+    <h1 class="title display reveal d1">Mídia Kit<span>2026</span></h1>
+    <!-- ✏️ frase da capa -->
+    <p class="sub reveal d2">A maior comunidade de economia de Londrina. A gente vai ao mercado <u>antes de você</u> para achar o melhor preço.</p>
+  </div>
+  <div class="photo cover reveal right d2"><img src="assets/fotos/capa.jpg" alt="Jhonatan e Stephany, do LondriPreço"></div>
+  <div class="stamp">OFERTAS<br>EM TEMPO<br>REAL</div>
+  <div class="tag float" style="right:420px;top:70px;--r:-8deg">-50%</div>
+  <div class="tag y float d3" style="right:30px;top:560px;--r:-4deg">R$ 3,99</div>
+  <div class="handle"><b>@londripreco</b><span>Londrina · PR</span></div>
+</section>
+
+<!-- =============================== 2. QUEM SOMOS =============================== -->
+<section class="slide bg-cream" id="quem">
+  <div class="pad">
+    <div class="grid">
+      <div>
+        <span class="kicker reveal">👋 Quem somos</span>
+        <h2 class="h2 display reveal d1" style="margin:20px 0 18px">Stephany &amp; Jhonatan<br><span class="hl-red">os caçadores de oferta</span> de Londrina</h2>
+        <!-- ✏️ texto "quem somos" -->
+        <p class="lead reveal d2">A gente percorre mercados, lojas e farmácias da cidade, compara preços e mostra <b>em tempo real</b> onde está a melhor oferta. Conteúdo leve, honesto e feito no chão da loja, do jeito que o londrinense gosta.</p>
+        <p class="lead reveal d3" style="margin-top:14px">Nosso público confia na dica porque ela é <b>real</b>: a gente esteve lá, viu a etiqueta e testou.</p>
+        <div class="pill-row reveal d4">
+          <span class="pill">🛒 Supermercados</span><span class="pill">💊 Farmácias</span><span class="pill">🏬 Lojas e inaugurações</span><span class="pill">🔥 Black Friday</span><span class="pill">📍 Londrina e região</span>
+        </div>
+      </div>
+      <div class="duo">
+        <div class="photo p1 reveal left d2"><img src="assets/fotos/stephany-angeloni.jpg" alt="Stephany"></div>
+        <div class="name n1 reveal d4">Stephany</div>
+        <div class="photo p2 reveal right d3"><img src="assets/fotos/jhonatan.jpg" alt="Jhonatan" style="object-position:center top"></div>
+        <div class="name n2 reveal d5">Jhonatan</div>
+      </div>
+    </div>
+  </div>
+  <span class="brand-tag">LONDRIPREÇO · MÍDIA KIT</span><span class="page-num">02</span>
+</section>
+
+<!-- =============================== 3. COMO FUNCIONA =============================== -->
+<section class="slide bg-red dots" id="como">
+  <div class="pad">
+    <span class="kicker reveal">⚡ Como funciona</span>
+    <h2 class="h2 display reveal d1" style="margin-top:18px">A gente vai antes.<br><span class="hl-y">Você economiza depois.</span></h2>
+    <div class="steps">
+      <div class="step reveal d2"><div class="num">01</div><h3>Pesquisamos</h3><p>Visitamos mercados e lojas de Londrina atrás das ofertas da semana e dos encartes.</p></div>
+      <div class="step reveal d3"><div class="num">02</div><h3>Comparamos</h3><p>Mostramos etiqueta, preço e onde vale mais a pena. Sem enrolação, com a câmera na mão.</p></div>
+      <div class="step reveal d4"><div class="num">03</div><h3>Postamos na hora</h3><p>Reels, stories e alerta no canal do WhatsApp. O público sai de casa sabendo onde comprar.</p></div>
+    </div>
+  </div>
+  <span class="brand-tag">LONDRIPREÇO · MÍDIA KIT</span><span class="page-num">03</span>
+</section>
+
+<!-- =============================== 4. NÚMEROS =============================== -->
+<section class="slide bg-yellow dots" id="numeros">
+  <div class="pad">
+    <span class="kicker reveal">📈 Números reais · últimos 90 dias</span>
+    <h2 class="h2 display reveal d1" style="margin-top:18px">Crescimento de <span class="hl">+332%</span> em visualizações</h2>
+    <!-- ✏️ NÚMEROS: troque o texto e o data-to juntos -->
+    <div class="stats">
+      <div class="stat reveal d1"><span class="g">+332,9%</span><div class="v"><span class="count" data-to="2.5" data-dec="1">2,5</span> mi</div><div class="l">visualizações no Instagram</div></div>
+      <div class="stat red reveal d2"><span class="g">+96,2%</span><div class="v"><span class="count" data-to="19.9" data-dec="1">19,9</span> mil</div><div class="l">seguidores (+9,6 mil em 90 dias)</div></div>
+      <div class="stat reveal d3"><span class="g">+91%</span><div class="v"><span class="count" data-to="193">193</span> mil</div><div class="l">contas alcançadas</div></div>
+      <div class="stat reveal d4"><div class="v"><span class="count" data-to="812">812</span> mil</div><div class="l">visualizações de quem <b>ainda não segue</b> o perfil</div></div>
+      <div class="stat reveal d5"><div class="v"><span class="count" data-to="26">26</span> mil</div><div class="l">visitas ao perfil</div></div>
+      <div class="stat red reveal d6"><div class="v"><span class="count" data-to="54">54</span> mil</div><div class="l">interações (curtidas, comentários, envios)</div></div>
+    </div>
+    <p class="src">Fonte: Instagram Insights @londripreco, 03/09 a 01/12/2026. Stories: 1,2 mi de views · Reels: 798 mil · Posts: 504 mil.</p>
+  </div>
+  <span class="brand-tag">LONDRIPREÇO · MÍDIA KIT</span><span class="page-num">04</span>
+</section>
+
+<!-- =============================== 5. PÚBLICO =============================== -->
+<section class="slide bg-cream" id="publico">
+  <div class="pad">
+    <span class="kicker reveal">🎯 Quem nos acompanha</span>
+    <h2 class="h2 display reveal d1" style="margin-top:18px">Quem decide <span class="hl-red">as compras da casa</span></h2>
+    <div class="cols">
+      <div class="card reveal d2">
+        <h4>Gênero</h4>
+        <div class="donut">
+          <svg width="200" height="200" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#f0ead0" stroke-width="28"/>
+            <circle class="c" id="donutC" cx="100" cy="100" r="80" fill="none" stroke="#E3141B" stroke-width="28" stroke-linecap="round" stroke-dasharray="502.65" stroke-dashoffset="140.24" data-pct="72.1"/>
+          </svg>
+          <div class="mid"><div><b>72%</b><small>mulheres</small></div></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--red)"></i>Mulheres 72,1%</span><span><i style="background:#f0ead0"></i>Homens 27,9%</span></div>
+      </div>
+      <div class="card reveal d3">
+        <h4>Faixa etária</h4>
+        <!-- ✏️ faixa etária: mude o número e o --w -->
+        <div class="bar"><div class="t"><span>18 a 24</span><span>4,7%</span></div><div class="track"><div class="fill" style="--w:4.7%"></div></div></div>
+        <div class="bar"><div class="t"><span>25 a 34</span><span>32,8%</span></div><div class="track"><div class="fill" style="--w:32.8%"></div></div></div>
+        <div class="bar"><div class="t"><span>35 a 44</span><span>34,3%</span></div><div class="track"><div class="fill" style="--w:34.3%"></div></div></div>
+        <div class="bar"><div class="t"><span>45 a 54</span><span>19,9%</span></div><div class="track"><div class="fill" style="--w:19.9%"></div></div></div>
+        <div class="bar"><div class="t"><span>55+</span><span>8,2%</span></div><div class="track"><div class="fill" style="--w:8.2%"></div></div></div>
+        <div class="callout">87% têm entre 25 e 54 anos</div>
+      </div>
+      <div class="card reveal d4">
+        <h4>Cidades</h4>
+        <div class="bar y"><div class="t"><span>Londrina</span><span>76,8%</span></div><div class="track"><div class="fill" style="--w:76.8%"></div></div></div>
+        <div class="bar y"><div class="t"><span>Cambé</span><span>7,3%</span></div><div class="track"><div class="fill" style="--w:7.3%"></div></div></div>
+        <div class="bar y"><div class="t"><span>Ibiporã</span><span>2,7%</span></div><div class="track"><div class="fill" style="--w:2.7%"></div></div></div>
+        <div class="bar y"><div class="t"><span>Rolândia</span><span>1,5%</span></div><div class="track"><div class="fill" style="--w:1.5%"></div></div></div>
+        <div class="callout">⏰ Público mais ativo: 18h às 21h</div>
+      </div>
+    </div>
+    <p class="src">88% do público está em Londrina e região metropolitana. Público 100% local = cliente que pode ir até a sua loja.</p>
+  </div>
+  <span class="brand-tag">LONDRIPREÇO · MÍDIA KIT</span><span class="page-num">05</span>
+</section>
+
+<!-- =============================== 6. PRINTS REAIS =============================== -->
+<section class="slide bg-black dots" id="prints">
+  <div class="pad">
+    <span class="kicker reveal">📱 Prints reais do Instagram</span>
+    <h2 class="h2 display reveal d1" style="margin-top:18px">Sem maquiagem: <span class="hl-y">direto do painel</span></h2>
+    <div class="shots" style="height:440px">
+      <div style="flex:1" class="reveal d1"><div class="shot contain" style="height:400px"><img src="assets/insights/13.36.10.jpg" alt="Sumário: 2,5 milhões de visualizações"></div><div class="shot-cap">2,5 mi de views em 90 dias</div></div>
+      <div style="flex:1" class="reveal d2"><div class="shot contain" style="height:400px"><img src="assets/insights/13.36.10_1.jpg" alt="Interações por tipo de conteúdo"></div><div class="shot-cap">26 mil visitas ao perfil</div></div>
+      <div style="flex:1" class="reveal d3"><div class="shot contain" style="height:400px"><img src="assets/insights/13.36.11.jpg" alt="Crescimento de seguidores"></div><div class="shot-cap">Seguidores quase dobraram</div></div>
+      <div style="flex:1" class="reveal d4"><div class="shot contain" style="height:400px"><img src="assets/insights/13.36.11_3.jpg" alt="Principais cidades"></div><div class="shot-cap">76,8% em Londrina</div></div>
+      <div style="flex:1" class="reveal d5"><div class="shot contain" style="height:400px"><img src="assets/insights/13.36.11_2.jpg" alt="Faixa etária"></div><div class="shot-cap">Adultos de 25 a 54 anos</div></div>
+    </div>
+  </div>
+  <span class="brand-tag">LONDRIPREÇO · MÍDIA KIT</span><span class="page-num">06</span>
+</section>
+
+<!-- =============================== 7. CONTEÚDOS QUE BOMBARAM =============================== -->
+<section class="slide bg-red dots" id="top">
+  <div class="pad">
+    <span class="kicker reveal">🔥 Conteúdos que bombaram</span>
+    <h2 class="h2 display reveal d1" style="margin-top:18px">Um vídeo nosso = <span class="hl-y">+100 mil views</span></h2>
+    <div class="top">
+      <div class="item reveal d1"><div class="badge">126 mil views</div><div class="shot"><img src="assets/insights/13.37.07.jpg" alt="Insights Black Friday Angeloni"></div><div class="meta"><b>+1.261 seguidores</b><br>Black Friday Angeloni</div></div>
+      <div class="item reveal d2"><div class="badge">97 mil views</div><div class="shot"><img src="assets/insights/13.37.38.jpg" alt="Insights de reels"></div><div class="meta"><b>62 mil contas</b><br>alcançadas em 1 vídeo</div></div>
+      <div class="item reveal d3"><div class="badge">91 mil views</div><div class="shot"><img src="assets/insights/13.38.22.jpg" alt="Insights inauguração"></div><div class="meta"><b>+1.958 seguidores</b><br>Cobertura de inauguração</div></div>
+      <div class="item reveal d4"><div class="badge">até 130 mil</div><div class="shot"><img src="assets/insights/13.41.26.jpg" alt="Grade de reels"></div><div class="meta"><b>Constância</b><br>vídeos com dezenas de mil views</div></div>
+    </div>
+  </div>
+  <span class="brand-tag">LONDRIPREÇO · MÍDIA KIT</span><span class="page-num">07</span>
+</section>
+
+<!-- =============================== 8. CANAL WHATSAPP =============================== -->
+<section class="slide bg-yellow dots" id="canal">
+  <div class="pad">
+    <span class="kicker reveal">💬 Canal no WhatsApp</span>
+    <h2 class="h1 display reveal d1" style="margin:18px 0 16px;max-width:700px">Ofertas que chegam <span class="hl-red">direto no celular</span></h2>
+    <!-- ✏️ número de seguidores do canal -->
+    <p class="lead reveal d2">Além do Instagram, temos o canal <b>LondriPreço · Ofertas em Tempo Real</b> com <b>2 mil seguidores</b> e crescendo toda semana. Sua oferta vira notificação no WhatsApp de quem está pronto pra comprar.</p>
+    <div class="reveal d3" style="display:flex;gap:30px;align-items:center;margin:26px 0">
+      <div><div class="display" style="font-size:84px;color:var(--red)"><span class="count" data-to="2000" data-sep="1">2.000</span></div><div style="font-weight:800">seguidores no canal</div></div>
+      <div style="width:3px;height:80px;background:var(--black);opacity:.2"></div>
+      <div><div class="display" style="font-size:84px">100%</div><div style="font-weight:800">público de Londrina</div></div>
+    </div>
+    <!-- ✏️ link do canal -->
+    <a class="wa-btn reveal d4" href="https://whatsapp.com/channel/0029Vb8ZwaQDeON4CedV3U0Q" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+      Seguir o canal
+    </a>
+  </div>
+  <!-- ✏️ print real do canal: troque assets/insights/canal-whatsapp-real.jpg -->
+  <div class="phone reveal right d2"><img src="assets/insights/canal-whatsapp-real.jpg" alt="Print real do canal LondriPreço no WhatsApp com 2 mil seguidores"></div>
+  <span class="brand-tag">LONDRIPREÇO · MÍDIA KIT</span><span class="page-num">08</span>
+</section>
+
+<!-- =============================== 9. PARCEIROS =============================== -->
+<section class="slide bg-cream" id="parceiros">
+  <div class="pad">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start">
+      <div>
+        <span class="kicker reveal">🤝 Marcas que confiam</span>
+        <h2 class="h2 display reveal d1" style="margin:18px 0 22px">Quem já fez <span class="hl-red">parceria</span> com a gente</h2>
+        <div class="gift-txt reveal d2"><b>Supermercados, farmácias, chocolates, cosméticos e óticas</b><p>Marcas locais e nacionais que já levaram o público do LondriPreço até suas lojas. E ainda mimaram a gente 💛</p></div>
+      </div>
+      <div class="gift-photos">
+        <div class="photo reveal d3"><img src="assets/fotos/dupla-bigdog-2.jpg" alt="Stephany e Jhonatan com kit do Supermercado Big Dog"></div>
+        <div class="photo reveal d4"><img src="assets/parceiros/presente-que-recebeu-da-farmacia-nissei.jpg" alt="Presente da Farmácia Nissei"></div>
+      </div>
+    </div>
+    <!-- ✏️ logos de parceiros: adicione/remova <img> nas DUAS listas (a segunda é a repetição do carrossel) -->
+    <div class="marquee bottom reveal d5">
+      <div class="track-m">
+        <img src="assets/parceiros/angeloni.png" alt="Angeloni"><img src="assets/parceiros/supermercado-bigdog.png" alt="Supermercado Big Dog"><img src="assets/parceiros/supermercado-tonhao.png" alt="Tonhão Maxi Supermercados"><img src="assets/parceiros/farmacia-nissei.png" alt="Farmácia Nissei"><img src="assets/parceiros/cacau-show.png" alt="Cacau Show"><img src="assets/parceiros/leo-cosmeticos.png" alt="Leo Cosméticos"><img src="assets/parceiros/oticas-observe.png" alt="Óticas Observe">
+        <img src="assets/parceiros/angeloni.png" alt=""><img src="assets/parceiros/supermercado-bigdog.png" alt=""><img src="assets/parceiros/supermercado-tonhao.png" alt=""><img src="assets/parceiros/farmacia-nissei.png" alt=""><img src="assets/parceiros/cacau-show.png" alt=""><img src="assets/parceiros/leo-cosmeticos.png" alt=""><img src="assets/parceiros/oticas-observe.png" alt="">
+      </div>
+    </div>
+  </div>
+  <span class="brand-tag">LONDRIPREÇO · MÍDIA KIT</span><span class="page-num">09</span>
+</section>
+
+<!-- =============================== 10. O QUE DIZEM =============================== -->
+<section class="slide bg-black dots" id="depoimentos">
+  <div class="pad">
+    <div style="display:grid;grid-template-columns:330px 1fr;gap:34px;height:100%;align-items:center">
+      <div>
+        <span class="kicker reveal">💛 O que dizem por aí</span>
+        <h2 class="h2 display reveal d1" style="margin-top:18px">O público <span class="hl-y">vai até a loja</span></h2>
+        <!-- ✏️ frase em destaque -->
+        <div class="q reveal d2" style="margin-top:34px"><p>Mais um mercado que eu vou ter que ir por influência de vocês KKKKK</p><span>Seguidora, via Direct</span></div>
+        <div class="q brand reveal d3" style="margin-top:30px"><p>Nós arrasamos mesmo, né? As ofertas estão imperdíveis!</p><span>@redeangeloni, nos comentários</span></div>
+      </div>
+      <div class="cases">
+        <div class="shot reveal d2"><img src="assets/cases/14.45.59_1.jpg" alt="Print de Direct de seguidora"></div>
+        <div class="shot reveal d3"><img src="assets/cases/14.45.59.jpg" alt="Print de Direct de seguidor"></div>
+        <div class="shot reveal d4"><img src="assets/cases/14.46.00.jpg" alt="Comentário da Rede Angeloni"></div>
+        <div class="shot reveal d5"><img src="assets/cases/14.46.01.jpg" alt="Comentários de seguidores"></div>
+      </div>
+    </div>
+  </div>
+  <span class="brand-tag">LONDRIPREÇO · MÍDIA KIT</span><span class="page-num">10</span>
+</section>
+
+<!-- =============================== 11. FORMATOS AVULSOS =============================== -->
+<!-- ✏️ PREÇOS: valores SUGERIDOS com base nos mídia kits de Londrina. Ajuste à vontade. -->
+<section class="slide bg-yellow dots" id="formatos">
+  <div class="pad">
+    <span class="kicker reveal">🏷️ Formatos</span>
+    <h2 class="h2 display reveal d1" style="margin-top:18px">Escolha o formato <span class="hl-red">da sua oferta</span></h2>
+    <div class="packs">
+      <div class="pack reveal d1">
+        <div class="ico">📲</div><h3>Stories Oferta do Dia</h3>
+        <ul><li>Sequência de 4 stories no local</li><li>Preços, produtos e localização</li><li>Link/marcação do seu perfil</li><li>Captação, edição e postagem</li></ul>
+        <div class="price"><small>investimento</small>R$ 350</div>
+      </div>
+      <div class="pack hot reveal d2">
+        <span class="ribbon">Mais pedido</span>
+        <div class="ico">🎬</div><h3>Reels Comparativo</h3>
+        <ul><li>1 Reels em collab (seu perfil + o nosso)</li><li>Roteiro, captação e edição</li><li>Fica no feed por tempo indeterminado</li><li>Alcance também de não seguidores</li></ul>
+        <div class="price"><small>investimento</small>R$ 500</div>
+      </div>
+      <div class="pack reveal d3">
+        <div class="ico">💬</div><h3>Alerta no Canal</h3>
+        <ul><li>Post da sua oferta no canal do WhatsApp</li><li>Chega como notificação</li><li>Foto + texto + link para comprar</li><li>Ótimo complemento para stories</li></ul>
+        <div class="price"><small>investimento</small>R$ 140</div>
+      </div>
+    </div>
+  </div>
+  <span class="brand-tag">LONDRIPREÇO · MÍDIA KIT</span><span class="page-num">11</span>
+</section>
+
+<!-- =============================== 12. PACOTES =============================== -->
+<section class="slide bg-red dots" id="pacotes">
+  <div class="pad">
+    <span class="kicker reveal">🛒 Pacotes</span>
+    <h2 class="h2 display reveal d1" style="margin-top:18px">Mais formatos, <span class="hl-y">mais economia</span> pra você também</h2>
+    <div class="packs">
+      <div class="pack reveal d1">
+        <div class="ico">🛍️</div><h3>Carrinho Cheio</h3>
+        <ul><li>1 Reels em collab</li><li>4 stories no dia da ação</li><li>1 alerta no canal do WhatsApp</li><li>Economia de R$ 240 em relação aos avulsos</li></ul>
+        <div class="price"><small>combo</small>R$ 750</div>
+      </div>
+      <div class="pack hot reveal d2">
+        <span class="ribbon">Para inaugurações</span>
+        <div class="ico">🎉</div><h3>Inauguração / Evento</h3>
+        <ul><li>Cobertura ao vivo no local (até 3h)</li><li>8 stories em tempo real</li><li>1 Reels em collab + 2 alertas no canal</li><li>Chamada nos dias anteriores</li></ul>
+        <div class="price"><small>pacote</small>R$ 1.100</div>
+      </div>
+      <div class="pack reveal d3">
+        <div class="ico">📅</div><h3>Parceiro do Mês</h3>
+        <ul><li>2 Reels em collab no mês</li><li>12 stories (3 por semana)</li><li>4 alertas no canal do WhatsApp</li><li>Relatório de resultados no fim do mês</li></ul>
+        <div class="price"><small>mensal</small>R$ 1.800</div>
+      </div>
+    </div>
+    <!-- ✏️ validade -->
+    <p class="note reveal d4">Valores válidos até 31/01/2027. Precisa de algo diferente? Montamos um pacote sob medida pra sua marca.</p>
+  </div>
+  <span class="brand-tag">LONDRIPREÇO · MÍDIA KIT</span><span class="page-num">12</span>
+</section>
+
+<!-- =============================== 13. CONTATO =============================== -->
+<!-- ✏️ CONTATOS: os links wa.me usam o número com 55 + DDD + número, sem espaços -->
+<section class="slide bg-black dots" id="contato">
+  <div class="pad">
+    <div class="grid">
+      <div>
+        <img src="assets/logo.png" alt="LondriPreço" style="width:90px;height:90px;border-radius:50%" class="reveal">
+        <h2 class="display reveal d1" style="margin-top:14px;font-size:52px">Bora colocar sua marca<br><span class="hl-y">no carrinho</span> do londrinense?</h2>
+        <div class="contacts">
+          <a class="ct reveal d2" href="https://wa.me/5543999246708?text=Ol%C3%A1%20Stephany!%20Vi%20o%20m%C3%ADdia%20kit%20do%20LondriPre%C3%A7o%20e%20quero%20fazer%20uma%20parceria." target="_blank" rel="noopener">
+            <span class="ic" style="background:var(--green)"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span>
+            <div><b>Stephany</b><span>(43) 99924-6708 · WhatsApp</span></div><span class="go">CHAMAR ➜</span>
+          </a>
+          <a class="ct reveal d3" href="https://wa.me/5543991326487?text=Ol%C3%A1%20Jhonatan!%20Vi%20o%20m%C3%ADdia%20kit%20do%20LondriPre%C3%A7o%20e%20quero%20fazer%20uma%20parceria." target="_blank" rel="noopener">
+            <span class="ic" style="background:var(--green)"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span>
+            <div><b>Jhonatan</b><span>(43) 99132-6487 · WhatsApp</span></div><span class="go">CHAMAR ➜</span>
+          </a>
+          <a class="ct reveal d4" href="mailto:londripreco@gmail.com?subject=Parceria%20LondriPre%C3%A7o">
+            <span class="ic" style="background:var(--red)"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7v10h16V7l-8 5.2z"/></svg></span>
+            <div><b>londripreco@gmail.com</b><span>E-mail para propostas</span></div><span class="go">ESCREVER ➜</span>
+          </a>
+          <a class="ct reveal d5" href="https://www.instagram.com/londripreco/" target="_blank" rel="noopener">
+            <span class="ic" style="background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4)"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2z"/></svg></span>
+            <div><b>@londripreco</b><span>Instagram</span></div><span class="go">VER ➜</span>
+          </a>
+        </div>
+      </div>
+      <div class="photo reveal right d2" style="height:600px;transform:rotate(2deg)"><img src="assets/fotos/dupla-loja.jpg" alt="Stephany e Jhonatan" style="object-position:center 55%"></div>
+    </div>
+  </div>
+  <div class="tag float" style="right:40px;top:40px;--r:8deg">OBRIGADO!</div>
+</section>
+
+</main>
+
+<!-- UI flutuante (aparece só na tela, some no PDF) -->
+<button class="ui fab" id="musicBtn" aria-label="Tocar música de fundo"><span class="eq"><i></i><i></i><i></i></span><span id="musicTxt">Tocar música</span></button>
+<button class="ui fab" id="pdfBtn" onclick="window.print()">⬇ Baixar PDF</button>
+<a class="ui fab" id="waFab" href="https://wa.me/5543999246708?text=Ol%C3%A1!%20Vi%20o%20m%C3%ADdia%20kit%20do%20LondriPre%C3%A7o%20e%20quero%20fazer%20uma%20parceria." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Fale com a gente</a>
+<div class="ui" id="lightbox" role="dialog" aria-label="Imagem ampliada"><img alt=""></div>
+
+<!-- Música: trilha original gerada para este mídia kit (livre de direitos). Para trocar, substitua assets/musica.mp3 -->
+<audio id="bgm" src="assets/musica.mp3" loop preload="none"></audio>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const root=document.documentElement;
+
+  // 1) Escala: cada slide tem 1280x720 e é ajustado à largura da tela
+  function fit(){
+    const w=Math.min(window.innerWidth-24,1600);
+    root.style.setProperty('--s',Math.max(.2,w/1280).toFixed(4));
+  }
+  fit(); addEventListener('resize',fit);
+  addEventListener('beforeprint',()=>root.style.setProperty('--s',1));
+  addEventListener('afterprint',fit);
+
+  // 2) Fade-in ao rolar + contadores + rosca
+  const fmt=(v,dec,sep)=>{
+    if(sep) return Math.round(v).toLocaleString('pt-BR');
+    return v.toFixed(dec).replace('.',',');
+  };
+  function countUp(el){
+    if(el.dataset.done) return; el.dataset.done=1;
+    const to=parseFloat(el.dataset.to), dec=+(el.dataset.dec||0), sep=el.dataset.sep, t0=performance.now(), D=1600;
+    const final=el.textContent;
+    (function step(t){
+      const p=Math.min(1,(t-t0)/D), e=1-Math.pow(1-p,3);
+      el.textContent=p<1?fmt(to*e,dec,sep):final;
+      if(p<1) requestAnimationFrame(step);
+    })(t0);
+  }
+  const donut=document.getElementById('donutC');
+  const C=2*Math.PI*80;
+  if(donut){ donut.style.strokeDashoffset=C; }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const s=e.target; s.classList.add('in');
+    s.querySelectorAll('.count').forEach(countUp);
+    if(s.contains(donut)) donut.style.strokeDashoffset=C*(1-donut.dataset.pct/100);
+    io.unobserve(s);
+  }),{threshold:.25});
+  slides.forEach(s=>io.observe(s));
+  addEventListener('beforeprint',()=>{slides.forEach(s=>s.classList.add('in')); if(donut) donut.style.strokeDashoffset=C*(1-donut.dataset.pct/100);});
+
+  // 3) Navegação: pontinhos, barra de progresso e setas do teclado
+  const nav=document.getElementById('dotsnav');
+  slides.forEach((s,i)=>{const a=document.createElement('a');a.href='#'+s.id;a.title='Página '+(i+1);nav.appendChild(a);});
+  const dots=[...nav.children];
+  function onScroll(){
+    const h=document.documentElement.scrollHeight-innerHeight;
+    document.getElementById('progress').style.width=(h>0?scrollY/h*100:0)+'%';
+    let cur=0; slides.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight/2) cur=i;});
+    dots.forEach((d,i)=>d.classList.toggle('on',i===cur));
+    return cur;
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  addEventListener('keydown',e=>{
+    if(!['ArrowDown','ArrowRight','PageDown','ArrowUp','ArrowLeft','PageUp'].includes(e.key)) return;
+    e.preventDefault();
+    const c=onScroll(), n=Math.max(0,Math.min(slides.length-1,c+(['ArrowDown','ArrowRight','PageDown'].includes(e.key)?1:-1)));
+    slides[n].scrollIntoView({behavior:'smooth',block:'center'});
+  });
+
+
+  // 5) Lightbox dos prints
+  const lb=document.getElementById('lightbox'), lbi=lb.querySelector('img');
+  document.querySelectorAll('.shot img, .phone img').forEach(img=>img.addEventListener('click',()=>{lbi.src=img.src;lbi.alt=img.alt;lb.classList.add('open');}));
+  lb.addEventListener('click',()=>lb.classList.remove('open'));
+  addEventListener('keydown',e=>{if(e.key==='Escape') lb.classList.remove('open');});
+
+  // 6) Música (navegadores só deixam tocar depois de um clique)
+  const a=document.getElementById('bgm'), b=document.getElementById('musicBtn'), t=document.getElementById('musicTxt');
+  a.volume=.35;
+  b.addEventListener('click',()=>{
+    if(a.paused){a.play().then(()=>{b.classList.add('playing');t.textContent='Pausar música';}).catch(()=>{});}
+    else{a.pause();b.classList.remove('playing');t.textContent='Tocar música';}
+  });
+})();
+</script>
+</body>
+</html>
