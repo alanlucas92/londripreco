@@ -362,6 +362,9 @@ img{display:block;max-width:100%}
 /* ---------- IMPRESSÃO / PDF ---------- */
 @page{size:1280px 720px;margin:0}
 @media print{
+  /* sombras viram retângulos cinza em alguns leitores de PDF (iPhone): sem sombra no PDF */
+  *,*::before,*::after{box-shadow:none !important;text-shadow:none !important;filter:none !important}
+  .photo,.shot,.step,.card,.pack,.q,.ct,.stat{outline:1px solid rgba(0,0,0,.08)}
   html,body{background:#fff}
   :root{--s:1 !important}
   .deck{padding:0;gap:0;display:block}
